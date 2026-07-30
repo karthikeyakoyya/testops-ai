@@ -1,0 +1,61 @@
+/* ===========================================================
+   TestOps AI — Design Tokens
+   "Lovable"-style soft SaaS aesthetic, grounded with one
+   engineering-specific utility face (IBM Plex Mono for
+   test IDs / device serials / log excerpts).
+   =========================================================== */
+
+:root {
+  /* --- Color --- */
+  --color-bg: #F7F7FC;
+  --color-surface: #FFFFFF;
+  --color-ink: #1F2430;
+  --color-ink-muted: #6B7280;
+
+  --color-primary-start: #6D5AE6;
+  --color-primary-end: #8B7FF0;
+  --gradient-primary: linear-gradient(135deg, var(--color-primary-start), var(--color-primary-end));
+
+  --color-success: #34D399;   /* pass */
+  --color-success-bg: #ECFDF5;
+  --color-danger: #F97066;    /* fail */
+  --color-danger-bg: #FEF3F2;
+  --color-warning: #FBBF24;   /* flaky/intermittent */
+
+  --shadow-card: 0 1px 2px rgba(31, 36, 48, 0.04), 0 8px 24px rgba(31, 36, 48, 0.06);
+  --radius-card: 1.25rem;   /* rounded-2xl */
+  --radius-pill: 999px;
+
+  /* --- Type --- */
+  --font-display: "Cabinet Grotesk", "General Sans", ui-sans-serif, sans-serif;
+  --font-body: "Inter", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  margin: 0;
+}
+
+h1, h2, h3, .display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.mono, .test-id, .log-excerpt {
+  font-family: var(--font-mono);
+}
+
+/* Reduced motion respected — the dot-grid signature element and any
+   hover micro-interactions must check this before animating. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
