@@ -65,6 +65,7 @@ export default function DotGrid({ className = "" }: { className?: string }) {
         // Occasionally connect to a nearby point — suggests pattern clustering
         if (!prefersReducedMotion && i % 47 === 0) {
           const neighbor = points[(i + 13) % points.length];
+          if (!neighbor) return;
           const dist = Math.hypot(neighbor.x - p.x, neighbor.y - p.y);
           if (dist < 90) {
             ctx.beginPath();

@@ -7,16 +7,16 @@ describe("queryHistorySlice", () => {
       addQuery({ query: "thermal failures", understood: true })
     );
     expect(state.entries).toHaveLength(1);
-    expect(state.entries[0].query).toBe("thermal failures");
-    expect(state.entries[0].understood).toBe(true);
+    expect(state.entries[0]?.query).toBe("thermal failures");
+    expect(state.entries[0]?.understood).toBe(true);
   });
 
   it("keeps the most recent query first", () => {
     let state = queryHistoryReducer({ entries: [] }, addQuery({ query: "first", understood: true }));
     state = queryHistoryReducer(state, addQuery({ query: "second", understood: false }));
 
-    expect(state.entries[0].query).toBe("second");
-    expect(state.entries[1].query).toBe("first");
+    expect(state.entries[0]?.query).toBe("second");
+    expect(state.entries[1]?.query).toBe("first");
   });
 
   it("caps history at 20 entries", () => {
@@ -25,6 +25,6 @@ describe("queryHistorySlice", () => {
       state = queryHistoryReducer(state, addQuery({ query: `query ${i}`, understood: true }));
     }
     expect(state.entries).toHaveLength(20);
-    expect(state.entries[0].query).toBe("query 24"); // most recent kept
+    expect(state.entries[0]?.query).toBe("query 24"); // most recent kept
   });
 });
